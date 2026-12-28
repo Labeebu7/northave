@@ -1,6 +1,6 @@
 # Project state
 
-Last updated: 2026-12-27 · Version 1.0.0
+Last updated: 2026-12-28 · Version 1.1.0
 
 ## Summary
 
@@ -10,7 +10,7 @@ NORTHAVE Commerce is a single-service ecommerce platform: an Express 5 API on SQ
 
 | Area | State | Evidence |
 | --- | --- | --- |
-| Backend and business services | Built | 57 tests pass (`npm test`) |
+| Backend and business services | Built | 62 tests pass (`npm test`) |
 | Database (58 tables) | Built | Applied on start; tests use a fresh database |
 | Storefront | Built | Build succeeds; browser walkthrough home → product → bag → checkout → test payment → confirmed order |
 | Admin centre | Built | Build succeeds; signed in, every admin page and tab rendered with no console errors; settings saved from the UI |
@@ -18,6 +18,7 @@ NORTHAVE Commerce is a single-service ecommerce platform: an Express 5 API on SQ
 | Security controls | Built | Covered by tests |
 | Jobs, backups, reconciliation, alerts | Built | Tested and exercised on the running server |
 | Docker / Compose | Written | Not built here (no Docker in this environment) |
+| Vercel + MongoDB deployment | Live | https://northave.vercel.app — health, catalogue, admin login and dashboard, page routes, sitemap, robots and a full mock-payment order checked over HTTPS; MongoDB snapshots v6; 5 cloud tests pass (`tests/cloud.test.js`) |
 | Documentation | Written | 15 documents |
 
 Verification on the final code (production mode with the built storefront):

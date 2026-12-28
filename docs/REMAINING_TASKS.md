@@ -4,7 +4,7 @@ The build is complete. These tasks are yours because they need accounts, money, 
 
 ## Before you take real orders
 
-1. **Hosting and domain.** Put the app on a server with Node 24 or use the Docker image. Point your domain at it and enable HTTPS (see DEPLOYMENT.md). Set `APP_URL` to the real `https://` address.
+1. **Hosting and domain.** Done: the shop is live at https://northave.vercel.app on Vercel with MongoDB (free tiers). Two dashboard steps remain for you: in Vercel → project `northave` → Settings → Git, connect `Labeebu7/northave` so each GitHub push deploys; in Vercel → Storage, create a Blob store and connect it to the project so admin image uploads work (`BLOB_READ_WRITE_TOKEN`). Then redeploy. A custom domain can be added later in Vercel → Domains; update `APP_URL` after.
 2. **Secrets.** Set long random values for `SESSION_SECRET`, `ADMIN_INVITE_PEPPER`, `CRON_SECRET`, `PAYMENT_WEBHOOK_SECRET` and `SUPPLIER_WEBHOOK_SECRET`. Change the admin password printed at first start.
 3. **Real payments.** Create a Stripe account, add `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` on the server, enter the publishable key in Settings → Payments, choose Stripe, and set test mode off only with a live key. Place one real low-value order to confirm.
 4. **Email delivery.** Create a Resend account, verify your sending domain, set `EMAIL_PROVIDER=resend` and `RESEND_API_KEY`, and update the sender in Settings → Email. Send a test order email.
@@ -15,7 +15,7 @@ The build is complete. These tasks are yours because they need accounts, money, 
 9. **Staff.** Invite team members and give each the right role. Do not share the owner account.
 10. **Backups.** Download a backup after your first real data, and copy backups off the server regularly (object storage or your host's snapshot tool). Test `npm run restore` on a copy first.
 11. **Search engines.** After launch, confirm indexing is on, then submit `https://your-domain/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-12. **Scheduled jobs.** If `JOBS_ENABLED=false`, call `POST /api/cron/run` every few minutes with the `x-cron-secret` header from your scheduler.
+12. **Scheduled jobs.** Local and Docker hosting run the worker every 15 seconds. On Vercel, `vercel.json` calls `GET /api/cron/run` once a day (Hobby plan limit); extra runs need Vercel Pro or an external scheduler that sends `x-cron-secret`.
 
 ## Optional integrations
 

@@ -2,7 +2,7 @@
 
 A complete, self-hosted ecommerce platform: a public storefront, an admin control centre, and the business operations behind them (orders, payments, suppliers, returns, refunds, support, expenses, analytics, AI assistants and system tools).
 
-One Node.js service serves the API and the built storefront. Data lives in a local SQLite file (Node's built-in `node:sqlite`), so there is no separate database server.
+One Node.js service serves the API and the built storefront. Data lives in a local SQLite file (Node's built-in `node:sqlite`), so there is no separate database server. On Vercel the same app runs as one serverless function and keeps its database snapshots in MongoDB (see **Deployment** below).
 
 > **Status:** storefront, admin centre, business logic and test suite are built and working. Real card payments, a live supplier API, AI text, real email delivery, research data and search-engine indexing need **your accounts and API keys**. Until you set them, each area shows a clear "awaiting configuration / unavailable" state. It never pretends to work. The five products and other content you see at first start are a **demo seed** so you can explore; replace them before launch.
 
@@ -21,6 +21,14 @@ On first start the server creates the database, seeds demo data and creates the 
 
 Development (API on :4000, Vite on :5173): `npm run dev`.
 
+## Live deployment (Vercel + MongoDB)
+
+- Store: https://northave.vercel.app
+- Admin: https://northave.vercel.app/admin
+- Code: https://github.com/Labeebu7/northave (Vercel project `northave`)
+
+How it runs: `api/index.js` is the single Vercel function. `server/lib/cloudStore.js` stores the SQLite database as compressed snapshots in MongoDB (`store_meta` + `northave_snapshots` bucket) under a short write lease. `vercel.json` sets the build, the `/api` rewrite, the SPA fallback and a daily cron call to `/api/cron/run`. Uploaded product images go to Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set. Vercel environment variables hold the secrets; `.env` is not used there. Full steps and limits: `docs/DEPLOYMENT.md`, Option C.
+
 ## Verify
 
 ```bash
@@ -35,7 +43,7 @@ npm run build # build the storefront
 - **Admin centre** (`/admin`) — dashboard, products, categories, collections, orders (state machine, shipping, notes, cases, refunds), returns and cases, refunds, customers, support tickets, promotions, suppliers, content, staff and roles, expenses, analytics, AI studio, settings, system (health, jobs, webhooks, alerts, backups, reconciliation), security (audit, sessions, errors, password).
 - **Business logic** — order state machine, idempotent checkout, signed webhooks, risk scoring, duplicate detection, stock reservation, refunds, returns, cases, reconciliation, alerts, backups, job queue, audit and error logs.
 - **SEO and accessibility** — server-injected titles, descriptions, canonical links, Open Graph, JSON-LD, sitemap, robots, indexing switch; landmarks, skip link, labelled forms.
-- **Deployment** — Dockerfile, docker-compose, production server, security headers, environment configuration.
+- **Deployment** — Vercel + MongoDB serverless mode (`vercel.json`, `api/index.js`, `server/lib/cloudStore.js`), Dockerfile, docker-compose, production server, security headers, environment configuration.
 
 ## Structure
 

@@ -14,3 +14,4 @@ coverage/
 tmp/
 .vercel/
 *.zip
+.env.local
