@@ -106,7 +106,7 @@ Set `APP_URL=https://store.example.com` and `TRUST_PROXY=1`, then restart. The C
 On first start the app creates the database, seeds demo data and creates the owner from `ADMIN_EMAIL`.
 
 - If `ADMIN_BOOTSTRAP_PASSWORD` is empty, a strong password is generated and printed **once** to the server output.
-- Sign in at `/admin` and change it immediately.
+- Sign in at `/account/login` with the admin email and password (it opens the control centre) and change it immediately.
 - If you lose the owner account, run `npm run admin:bootstrap` on the server with `ADMIN_EMAIL` set; it repairs or creates the initial administrator.
 - Employees join only by invitation (Staff & roles → Invite).
 

@@ -16,7 +16,7 @@ if (bootstrap.created) {
     console.warn('==============================================================');
     console.warn(` Initial administrator created: ${bootstrap.email}`);
     console.warn(` One-time password: ${bootstrap.password}`);
-    console.warn(' Sign in at /admin and change this password immediately.');
+    console.warn(' Sign in at /account/login with the admin email and change this password immediately.');
     console.warn(' This password is shown once and is not stored anywhere.');
     console.warn('==============================================================');
   } else {

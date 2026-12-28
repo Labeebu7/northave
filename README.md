@@ -17,7 +17,7 @@ npm run build               # build the storefront
 npm start                   # http://127.0.0.1:4000
 ```
 
-On first start the server creates the database, seeds demo data and creates the first administrator from `ADMIN_EMAIL`. If `ADMIN_BOOTSTRAP_PASSWORD` is empty, a one-time password is printed once in the server output. Sign in at `/admin` and change it under **Security → Your password**.
+On first start the server creates the database, seeds demo data and creates the first administrator from `ADMIN_EMAIL`. If `ADMIN_BOOTSTRAP_PASSWORD` is empty, a one-time password is printed once in the server output. Sign in at `/account/login` with the admin email and password; the store opens the control centre for you. Change the password under **Security → Your password**.
 
 Development (API on :4000, Vite on :5173): `npm run dev`.
 

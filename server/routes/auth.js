@@ -60,11 +60,18 @@ authRouter.post('/login', rateLimit({ windowMs: 15 * 60_000, max: 12, prefix: 'l
   if (user.status !== 'active') throw unauthorized('Email or password is incorrect.');
   const now = nowIso();
   run('UPDATE users SET last_login_at = ?, updated_at = ? WHERE id = ?', now, now, user.id);
+  const isStaff = ['admin', 'staff'].includes(user.role);
+  if (isStaff) {
+    // Owner and staff sign in from the normal sign-in page and go to the control centre.
+    createSession(user.id, 'admin', req, res);
+    audit({ ...req, admin: { id: user.id, email: user.email } }, 'admin.login', 'user', String(user.id), 'Administrator signed in');
+    return res.json({ user: customerSafe({ ...user, last_login_at: now }), admin: true });
+  }
   req.customer = { ...customerSafe(user), status: 'active' };
   createSession(user.id, 'customer', req, res);
   mergeCartsOnLogin(req, res);
   audit(req, 'customer.login', 'user', String(user.id), 'Customer signed in');
-  res.json({ user: customerSafe({ ...user, last_login_at: now }) });
+  return res.json({ user: customerSafe({ ...user, last_login_at: now }), admin: false });
 });
 
 authRouter.post('/logout', (req, res) => {

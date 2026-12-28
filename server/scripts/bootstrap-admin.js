@@ -9,7 +9,7 @@ if (result.created) {
   console.log(`Initial administrator ready: ${result.email}`);
   if (result.password) {
     console.log(`One-time password: ${result.password}`);
-    console.log('Sign in at /admin and change this password immediately. It is shown once.');
+    console.log('Sign in at /account/login with the admin email and change this password immediately. It is shown once.');
   } else {
     console.log('Password was taken from ADMIN_BOOTSTRAP_PASSWORD.');
   }

@@ -28,7 +28,7 @@ export function Login() {
   useDocumentTitle('Sign in');
   const navigate = useNavigate();
   const location = useLocation();
-  const { refreshCart, toast } = useStore();
+  const { refreshCart, toast, setAdmin } = useStore();
   const [form, setForm] = useState({ email: '', password: '' });
   const [error, setError] = useState(null);
   const [busy, setBusy] = useState(false);
@@ -39,6 +39,14 @@ export function Login() {
     setBusy(true);
     try {
       const res = await api.post('/api/auth/login', form);
+      if (res.admin) {
+        setAdmin(res.user);
+        const from = location.state?.from;
+        const target = typeof from === 'string' && from.startsWith('/admin') ? from : '/admin';
+        toast(`Welcome back, ${String(res.user.name || '').split(' ')[0] || 'friend'}.`, 'success');
+        navigate(target, { replace: true });
+        return;
+      }
       await refreshCart();
       toast(`Welcome back, ${String(res.user.name || '').split(' ')[0] || 'friend'}.`, 'success');
       navigate(location.state?.from || '/account', { replace: true });

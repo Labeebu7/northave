@@ -62,6 +62,7 @@ test('customer login rejects wrong password and accepts right password', async (
   const right = await api.post('/api/auth/login', { email: 'shopper@test.local', password: 'CustomerPass-123' });
   assert.equal(right.status, 200);
   assert.equal(right.body.user.email, 'shopper@test.local');
+  assert.equal(right.body.admin, false);
 });
 
 test('customers cannot access admin endpoints or admin login', async () => {
@@ -85,6 +86,14 @@ test('admin login works and wrong password is rejected', async () => {
   assert.deepEqual(me.body.user.permissions, ['*']);
   const dash = await admin.get('/api/admin/dashboard');
   assert.equal(dash.status, 200);
+
+  // The owner and staff sign in from the normal sign-in page and get an admin session.
+  const viaStore = makeClient(ctx.base);
+  const viaLogin = await viaStore.post('/api/auth/login', { email: 'admin@test.local', password: 'AdminPass-12345' });
+  assert.equal(viaLogin.status, 200);
+  assert.equal(viaLogin.body.admin, true);
+  assert.equal((await viaStore.get('/api/admin/auth/me')).body.user.role, 'admin');
+  assert.equal((await viaStore.get('/api/admin/dashboard')).status, 200);
 });
 
 test('admin session cookie alone does not grant customer account access', async () => {

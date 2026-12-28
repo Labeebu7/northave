@@ -24,7 +24,6 @@ import {
   AccountProfile,
   AccountTickets,
 } from './pages/Account.jsx';
-import AdminLogin from './pages/admin/AdminLogin.jsx';
 import AcceptInvite from './pages/admin/AcceptInvite.jsx';
 import AdminLayout from './pages/admin/AdminLayout.jsx';
 import Dashboard from './pages/admin/Dashboard.jsx';
@@ -101,7 +100,7 @@ export default function App() {
               <Route path="*" element={<NotFound />} />
             </Route>
 
-            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route path="/admin/login" element={<Navigate to="/account/login" replace />} />
             <Route path="/admin/accept-invite" element={<AcceptInvite />} />
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<Dashboard />} />

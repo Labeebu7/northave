@@ -58,7 +58,7 @@ export default function AcceptInvite() {
               <p className="auth-sub">This link cannot be used.</p>
               <ErrorNote error={state.error} />
               <div className="auth-alt">
-                <Link to="/admin/login">Go to admin sign in</Link>
+                <Link to="/account/login">Go to sign in</Link>
               </div>
             </>
           ) : done ? (
@@ -69,7 +69,7 @@ export default function AcceptInvite() {
                 Sign in with your email and the password you just chose.
               </Notice>
               <div className="form-actions">
-                <button type="button" className="btn btn-block" onClick={() => navigate('/admin/login')}>
+                <button type="button" className="btn btn-block" onClick={() => navigate('/account/login')}>
                   Go to sign in
                 </button>
               </div>

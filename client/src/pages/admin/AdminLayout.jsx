@@ -84,7 +84,7 @@ export default function AdminLayout() {
   }, [open]);
 
   if (state.loading) return <Loader label="Opening the control centre…" />;
-  if (!state.user) return <Navigate to="/admin/login" state={{ from: location.pathname }} replace />;
+  if (!state.user) return <Navigate to="/account/login" state={{ from: location.pathname }} replace />;
   const user = state.user;
 
   async function logout() {
@@ -95,7 +95,7 @@ export default function AdminLayout() {
     }
     await refreshCart();
     setState({ loading: false, user: null });
-    navigate('/admin/login', { replace: true });
+    navigate('/', { replace: true });
   }
 
   return (
