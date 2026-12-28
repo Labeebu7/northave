@@ -54,7 +54,7 @@ export function can(admin, perm) {
 }
 
 export default function AdminLayout() {
-  const { refreshCart } = useStore();
+  const { refreshCart, setAdmin } = useStore();
   const location = useLocation();
   const navigate = useNavigate();
   const [state, setState] = useState({ loading: true, user: null });
@@ -93,6 +93,7 @@ export default function AdminLayout() {
     } catch {
       /* ignore */
     }
+    setAdmin(null);
     await refreshCart();
     setState({ loading: false, user: null });
     navigate('/', { replace: true });

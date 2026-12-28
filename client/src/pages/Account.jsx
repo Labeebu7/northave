@@ -49,7 +49,8 @@ export function Login() {
       }
       await refreshCart();
       toast(`Welcome back, ${String(res.user.name || '').split(' ')[0] || 'friend'}.`, 'success');
-      navigate(location.state?.from || '/account', { replace: true });
+      const from = typeof location.state?.from === 'string' ? location.state.from : '';
+      navigate(from && !from.startsWith('/admin') ? from : '/', { replace: true });
     } catch (err) {
       setError(err);
     } finally {
@@ -107,7 +108,8 @@ export function Register() {
       await api.post('/api/auth/register', form);
       await refreshCart();
       toast('Your account is ready. Welcome.', 'success');
-      navigate(location.state?.from || '/account', { replace: true });
+      const from = typeof location.state?.from === 'string' ? location.state.from : '';
+      navigate(from && !from.startsWith('/admin') ? from : '/', { replace: true });
     } catch (err) {
       setError(err);
       if (err.details && typeof err.details === 'object') setFieldErrors(err.details);
