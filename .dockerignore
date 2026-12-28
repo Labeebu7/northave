@@ -1,0 +1,13 @@
+node_modules
+client/dist
+data
+uploads
+.freebuff
+.git
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+coverage
+tmp

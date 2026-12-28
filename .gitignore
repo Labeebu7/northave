@@ -1,0 +1,16 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+*.log
+uploads/*
+!uploads/.gitkeep
+client/dist/
+.DS_Store
+Thumbs.db
+coverage/
+tmp/
+.vercel/
+*.zip
